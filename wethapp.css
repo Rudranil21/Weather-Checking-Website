@@ -1,0 +1,163 @@
+body {
+  min-height: 100vh;
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to top, #c1c9ce, #16a9de);
+  transition: background 0.5s ease;
+}
+
+/* Weather backgrounds */
+.clear {
+  background: linear-gradient(to top, #efb129 0%, #d1fdff 100%);
+}
+
+.rain {
+  background: linear-gradient(to top, #21255f, #9a9ff6);
+}
+
+.clouds {
+  background: linear-gradient(to top, #bdc3c7, #2c3e50);
+}
+
+.snow {
+  background: linear-gradient(to top, #0062ff, #ffffff);
+}
+
+.thunderstorm {
+  background: linear-gradient(to top, #0f2027, #203a43, #2c5364);
+}
+
+.default-bg {
+  background: linear-gradient(to top, #c1c9ce, #16a9de);
+}
+
+.card {
+  border-radius: 15px;
+  background: rgba(7, 38, 87, 0.85);
+  color: #d1fdff;
+}
+
+.search-bar {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.search-bar input:focus, .search-bar button:focus {
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+  outline: none;
+}
+
+.search-bar input {
+  border-right: none;
+  transition: all 0.3s ease;
+}
+
+.search-bar button {
+  border-left: none;
+  transition: all 0.3s ease;
+}
+
+.search-bar input:hover,.search-bar button:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+#weatherResult {
+  font-family: 'Lato', sans-serif;  
+  font-size: 1.1rem;                  
+  color: #100f0f;                     
+  padding: 15px;
+  border-radius: 10px;
+  max-width: 400px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+#weatherResult h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+#weatherResult p {
+  margin: 8px 0;
+}
+
+#weatherIcon {
+  width: 100px;
+  height: 100px;
+}
+
+#weatherAnimation {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1; 
+  pointer-events: none;
+  overflow: hidden;
+}
+
+
+.cloud {
+  background: url('icons/cloud.png') no-repeat;
+  background-size: contain;
+  width: 150px;
+  height: 100px;
+  position: absolute;
+  animation: moveClouds 45s linear infinite;
+  opacity: 0.5;
+  margin-top: 4%;
+}
+
+@keyframes moveClouds {
+  0% { left: -200px; }
+  100% { left: 100%; }
+}
+
+.rain-drop {
+  width: 2px;
+  height: 15px;
+  background: rgba(255, 255, 255, 0.6);
+  position: absolute;
+  top: -20px;
+  animation: fallRain 1s linear infinite;
+}
+
+@keyframes fallRain {
+  0% { top: -20px; }
+  100% { top: 100%; }
+}
+
+.sun {
+  position: absolute;
+  top: 50px;
+  left: 50px;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, #FFD700, #FFA500);
+  border-radius: 50%;
+  box-shadow: 0 0 30px 10px rgba(255, 215, 0, 0.6);
+  animation: rotateSun 10s linear infinite;
+}
+
+@keyframes rotateSun {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.snowflake {
+  width: 10px;
+  height: 10px;
+  background: white;
+  border-radius: 50%;
+  position: absolute;
+  top: -20px;
+  opacity: 0.8;
+  animation: fallSnow 5s linear infinite;
+}
+
+@keyframes fallSnow {
+  0% { top: -20px; transform: translateX(0); }
+  50% { transform: translateX(20px); }
+  100% { top: 100%; transform: translateX(0); }
+}
